@@ -4,7 +4,7 @@ import { Card } from '@/components/ui/card';
 import { motion } from 'framer-motion';
 
 const team = [
-  { name: 'Abhishek Parambil', role: 'Co-founder', avatar: '👨‍💼' },
+  { name: 'Abhishek Mishra', role: 'Co-founder', avatar: '👨‍💼' },
   { name: 'Adithya Parambil', role: 'Co-founder', avatar: '👩‍💻' },
   { name: 'Kanishka Mohata', role: 'Head of DevOps', avatar: '👨‍🔧' }
 ];
