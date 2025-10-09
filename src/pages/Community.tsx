@@ -4,10 +4,9 @@ import { Card } from '@/components/ui/card';
 import { motion } from 'framer-motion';
 
 const team = [
-  { name: 'Alex Chen', role: 'CEO & Co-founder', avatar: '👨‍💼' },
-  { name: 'Sarah Johnson', role: 'CTO & Co-founder', avatar: '👩‍💻' },
-  { name: 'Michael Brown', role: 'Head of DevOps', avatar: '👨‍🔧' },
-  { name: 'Emily Davis', role: 'Lead Developer', avatar: '👩‍💼' },
+  { name: 'Abhishek Parambil', role: 'Co-founder', avatar: '👨‍💼' },
+  { name: 'Adithya Parambil', role: 'Co-founder', avatar: '👩‍💻' },
+  { name: 'Kanishka Mohata', role: 'Head of DevOps', avatar: '👨‍🔧' }
 ];
 
 const stats = [
