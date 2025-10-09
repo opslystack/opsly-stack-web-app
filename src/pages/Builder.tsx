@@ -5,6 +5,7 @@ import { Card } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { ScrollArea } from '@/components/ui/scroll-area';
 import { CodeBlock } from '@/components/CodeBlock';
 
 interface Resource {
@@ -54,11 +55,105 @@ export default function Builder() {
     return code;
   };
 
-  const resourceTypes = {
-    aws: ['vpc', 'ec2_instance', 'rds_instance', 's3_bucket', 'lambda_function'],
-    gcp: ['network', 'compute_instance', 'sql_database', 'storage_bucket'],
-    azure: ['virtual_network', 'virtual_machine', 'sql_server', 'storage_account'],
+  const providerOptions = [
+    { value: 'aws', label: 'AWS' },
+    { value: 'gcp', label: 'Google Cloud' },
+    { value: 'azure', label: 'Microsoft Azure' },
+    { value: 'digitalocean', label: 'DigitalOcean' },
+    { value: 'linode', label: 'Linode / Akamai' },
+    { value: 'vultr', label: 'Vultr' },
+    { value: 'ibm', label: 'IBM Cloud' },
+    { value: 'oracle', label: 'Oracle Cloud (OCI)' },
+    { value: 'cloudflare', label: 'Cloudflare' },
+    { value: 'netlify', label: 'Netlify' },
+    { value: 'vercel', label: 'Vercel' },
+  ];
+
+  const resourceCategories = {
+    aws: {
+      'Compute': ['ec2_instance', 'lambda_function', 'eks_cluster'],
+      'Storage': ['s3_bucket', 'ebs_volume'],
+      'Database': ['rds_instance', 'dynamodb_table'],
+      'Network': ['vpc', 'subnet', 'security_group', 'route53_zone'],
+      'IAM': ['iam_role', 'iam_policy'],
+    },
+    gcp: {
+      'Compute': ['compute_instance', 'gke_cluster', 'cloud_function'],
+      'Storage': ['storage_bucket', 'persistent_disk'],
+      'Database': ['cloud_sql', 'firestore'],
+      'Network': ['vpc_network', 'subnet', 'firewall_rule'],
+      'IAM': ['service_account', 'iam_binding'],
+    },
+    azure: {
+      'Compute': ['virtual_machine', 'aks_cluster', 'azure_function'],
+      'Storage': ['storage_account', 'blob_storage'],
+      'Database': ['sql_database', 'cosmos_db'],
+      'Network': ['virtual_network', 'subnet', 'network_security_group'],
+      'Identity': ['managed_identity', 'service_principal'],
+    },
+    digitalocean: {
+      'Compute': ['droplet', 'kubernetes_cluster'],
+      'Storage': ['spaces_bucket', 'volume'],
+      'Database': ['managed_database'],
+      'Network': ['vpc', 'load_balancer'],
+    },
+    linode: {
+      'Compute': ['linode_instance', 'lke_cluster'],
+      'Storage': ['object_storage', 'block_storage'],
+      'Network': ['vpc', 'dns_domain'],
+    },
+    vultr: {
+      'Compute': ['instance', 'kubernetes'],
+      'Storage': ['object_storage', 'block_storage'],
+      'Network': ['vpc', 'load_balancer', 'dns_domain'],
+    },
+    ibm: {
+      'Compute': ['virtual_server', 'kubernetes_cluster'],
+      'Storage': ['cloud_object_storage'],
+      'Database': ['cloudant', 'db2'],
+      'Network': ['vpc', 'subnet'],
+    },
+    oracle: {
+      'Compute': ['compute_instance', 'oke_cluster'],
+      'Storage': ['object_storage', 'block_volume'],
+      'Network': ['vcn', 'subnet'],
+    },
+    cloudflare: {
+      'Edge': ['worker', 'pages_project'],
+      'Network': ['dns_record', 'waf_rule'],
+      'CDN': ['zone', 'cache_rule'],
+    },
+    netlify: {
+      'Hosting': ['site', 'deploy'],
+      'Functions': ['serverless_function'],
+    },
+    vercel: {
+      'Hosting': ['project', 'deployment'],
+      'Functions': ['serverless_function'],
+    },
   };
+
+  const configTools = [
+    { id: 'ansible', label: 'Ansible Playbook' },
+    { id: 'chef', label: 'Chef Recipe' },
+    { id: 'puppet', label: 'Puppet Manifest' },
+    { id: 'saltstack', label: 'Salt State' },
+  ];
+
+  const containerTools = [
+    { id: 'docker', label: 'Docker Container' },
+    { id: 'docker-compose', label: 'Docker Compose' },
+    { id: 'kubernetes', label: 'Kubernetes Deployment' },
+    { id: 'helm', label: 'Helm Chart' },
+  ];
+
+  const cicdPipelines = [
+    { id: 'github-actions', label: 'GitHub Actions' },
+    { id: 'gitlab-ci', label: 'GitLab CI/CD' },
+    { id: 'jenkins', label: 'Jenkins Pipeline' },
+    { id: 'circleci', label: 'CircleCI' },
+    { id: 'azure-devops', label: 'Azure DevOps' },
+  ];
 
   return (
     <div className="min-h-screen py-8">
@@ -81,27 +176,90 @@ export default function Builder() {
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="aws">AWS</SelectItem>
-                      <SelectItem value="gcp">Google Cloud</SelectItem>
-                      <SelectItem value="azure">Microsoft Azure</SelectItem>
+                    <SelectContent className="max-h-[300px]">
+                      {providerOptions.map((p) => (
+                        <SelectItem key={p.value} value={p.value}>
+                          {p.label}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </div>
 
                 <div>
-                  <Label className="mb-2 block">Add Resource</Label>
+                  <Label className="mb-2 block">Infrastructure Resources</Label>
+                  <ScrollArea className="h-[400px] rounded-md border p-4">
+                    {Object.entries(resourceCategories[provider as keyof typeof resourceCategories] || {}).map(([category, types]) => (
+                      <div key={category} className="mb-4">
+                        <h4 className="text-xs font-semibold text-muted-foreground mb-2">{category}</h4>
+                        <div className="grid grid-cols-1 gap-2 mb-3">
+                          {types.map((type) => (
+                            <Button
+                              key={type}
+                              variant="outline"
+                              size="sm"
+                              onClick={() => addResource(type)}
+                              className="justify-start h-8"
+                            >
+                              <Plus className="h-3 w-3 mr-2" />
+                              {type.replace(/_/g, ' ')}
+                            </Button>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </ScrollArea>
+                </div>
+
+                <div>
+                  <Label className="mb-2 block">Configuration Management</Label>
                   <div className="grid grid-cols-2 gap-2">
-                    {resourceTypes[provider as keyof typeof resourceTypes].map((type) => (
+                    {configTools.map((tool) => (
                       <Button
-                        key={type}
+                        key={tool.id}
                         variant="outline"
                         size="sm"
-                        onClick={() => addResource(type)}
+                        onClick={() => addResource(tool.id)}
                         className="justify-start"
                       >
                         <Plus className="h-4 w-4 mr-2" />
-                        {type.replace(/_/g, ' ')}
+                        {tool.label}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <Label className="mb-2 block">Containers & Orchestration</Label>
+                  <div className="grid grid-cols-2 gap-2">
+                    {containerTools.map((tool) => (
+                      <Button
+                        key={tool.id}
+                        variant="outline"
+                        size="sm"
+                        onClick={() => addResource(tool.id)}
+                        className="justify-start"
+                      >
+                        <Plus className="h-4 w-4 mr-2" />
+                        {tool.label}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <Label className="mb-2 block">CI/CD Pipeline</Label>
+                  <div className="grid grid-cols-2 gap-2">
+                    {cicdPipelines.map((pipeline) => (
+                      <Button
+                        key={pipeline.id}
+                        variant="outline"
+                        size="sm"
+                        onClick={() => addResource(pipeline.id)}
+                        className="justify-start"
+                      >
+                        <Plus className="h-4 w-4 mr-2" />
+                        {pipeline.label}
                       </Button>
                     ))}
                   </div>

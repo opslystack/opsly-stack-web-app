@@ -11,10 +11,11 @@ const docSections = [
       { id: 'intro', label: 'Introduction' },
       { id: 'quickstart', label: 'Quickstart' },
       { id: 'cli', label: 'CLI Reference' },
+      { id: 'ui-guide', label: 'UI Guide' },
     ],
   },
   {
-    title: 'Providers',
+    title: 'Cloud Providers (IaaS/PaaS)',
     subsections: [
       {
         title: 'AWS',
@@ -22,30 +23,211 @@ const docSections = [
           { id: 'aws-vpc', label: 'VPC' },
           { id: 'aws-ec2', label: 'EC2' },
           { id: 'aws-rds', label: 'RDS' },
+          { id: 'aws-s3', label: 'S3' },
+          { id: 'aws-lambda', label: 'Lambda' },
+          { id: 'aws-eks', label: 'EKS' },
+          { id: 'aws-iam', label: 'IAM' },
+          { id: 'aws-route53', label: 'Route53' },
         ],
       },
       {
-        title: 'GCP',
+        title: 'Google Cloud',
         items: [
-          { id: 'gcp-network', label: 'Networks' },
-          { id: 'gcp-compute', label: 'Compute' },
+          { id: 'gcp-compute', label: 'Compute Engine' },
+          { id: 'gcp-sql', label: 'Cloud SQL' },
+          { id: 'gcp-gke', label: 'GKE' },
+          { id: 'gcp-iam', label: 'IAM' },
+          { id: 'gcp-vpc', label: 'VPC' },
+          { id: 'gcp-storage', label: 'Cloud Storage' },
         ],
       },
       {
         title: 'Azure',
         items: [
-          { id: 'azure-vnet', label: 'Virtual Networks' },
           { id: 'azure-vm', label: 'Virtual Machines' },
+          { id: 'azure-storage', label: 'Storage' },
+          { id: 'azure-sql', label: 'SQL Database' },
+          { id: 'azure-aks', label: 'AKS' },
+          { id: 'azure-vnet', label: 'Virtual Network' },
+          { id: 'azure-functions', label: 'Functions' },
+          { id: 'azure-identity', label: 'Identity' },
+        ],
+      },
+      {
+        title: 'DigitalOcean',
+        items: [
+          { id: 'do-droplets', label: 'Droplets' },
+          { id: 'do-spaces', label: 'Spaces' },
+          { id: 'do-db', label: 'Managed Databases' },
+          { id: 'do-k8s', label: 'Kubernetes' },
+        ],
+      },
+      {
+        title: 'Linode / Akamai',
+        items: [
+          { id: 'linode-compute', label: 'Compute' },
+          { id: 'linode-storage', label: 'Object Storage' },
+          { id: 'linode-dns', label: 'DNS' },
+          { id: 'linode-vpc', label: 'VPC' },
+        ],
+      },
+      {
+        title: 'Vultr',
+        items: [
+          { id: 'vultr-vm', label: 'Virtual Machines' },
+          { id: 'vultr-lb', label: 'Load Balancer' },
+          { id: 'vultr-dns', label: 'DNS' },
+          { id: 'vultr-k8s', label: 'Kubernetes' },
+        ],
+      },
+      {
+        title: 'IBM Cloud',
+        items: [
+          { id: 'ibm-vpc', label: 'VPC' },
+          { id: 'ibm-vm', label: 'Virtual Machines' },
+          { id: 'ibm-db', label: 'DBaaS' },
+        ],
+      },
+      {
+        title: 'Oracle Cloud (OCI)',
+        items: [
+          { id: 'oci-compute', label: 'Compute' },
+          { id: 'oci-network', label: 'Networking' },
+          { id: 'oci-storage', label: 'Object Storage' },
+        ],
+      },
+      {
+        title: 'Cloudflare',
+        items: [
+          { id: 'cf-dns', label: 'DNS' },
+          { id: 'cf-cdn', label: 'CDN' },
+          { id: 'cf-waf', label: 'WAF' },
+          { id: 'cf-pages', label: 'Pages' },
+          { id: 'cf-workers', label: 'Workers' },
+        ],
+      },
+      {
+        title: 'Netlify / Vercel',
+        items: [
+          { id: 'netlify-hosting', label: 'Netlify Hosting' },
+          { id: 'vercel-hosting', label: 'Vercel Hosting' },
         ],
       },
     ],
   },
   {
-    title: 'CI/CD',
+    title: 'Configuration Management',
+    items: [
+      { id: 'ansible', label: 'Ansible' },
+      { id: 'chef', label: 'Chef' },
+      { id: 'puppet', label: 'Puppet' },
+      { id: 'saltstack', label: 'SaltStack' },
+    ],
+  },
+  {
+    title: 'Containers & Orchestration',
+    items: [
+      { id: 'docker', label: 'Docker' },
+      { id: 'docker-compose', label: 'Docker Compose' },
+      { id: 'kubernetes', label: 'Kubernetes' },
+      { id: 'helm', label: 'Helm' },
+      { id: 'ecs', label: 'ECS/EKS/AKS/GKE' },
+      { id: 'nomad', label: 'Nomad' },
+    ],
+  },
+  {
+    title: 'CI/CD Platforms',
     items: [
       { id: 'github-actions', label: 'GitHub Actions' },
+      { id: 'gitlab-ci', label: 'GitLab CI/CD' },
       { id: 'jenkins', label: 'Jenkins' },
-      { id: 'gitlab', label: 'GitLab CI' },
+      { id: 'circleci', label: 'CircleCI' },
+      { id: 'travis', label: 'Travis CI' },
+      { id: 'bitbucket', label: 'Bitbucket Pipelines' },
+      { id: 'azure-devops', label: 'Azure DevOps' },
+    ],
+  },
+  {
+    title: 'Secret Management & IAM',
+    items: [
+      { id: 'vault', label: 'HashiCorp Vault' },
+      { id: 'aws-secrets', label: 'AWS Secrets Manager' },
+      { id: 'azure-kv', label: 'Azure Key Vault' },
+      { id: 'gcp-secrets', label: 'GCP Secret Manager' },
+      { id: 'sops', label: 'SOPS / Sealed Secrets' },
+    ],
+  },
+  {
+    title: 'Observability & Monitoring',
+    items: [
+      { id: 'prometheus', label: 'Prometheus + Grafana' },
+      { id: 'datadog', label: 'Datadog' },
+      { id: 'newrelic', label: 'New Relic' },
+      { id: 'cloudwatch', label: 'AWS CloudWatch' },
+      { id: 'elk', label: 'ELK Stack' },
+      { id: 'sentry', label: 'Sentry' },
+      { id: 'opentelemetry', label: 'OpenTelemetry' },
+    ],
+  },
+  {
+    title: 'Networking & Security',
+    items: [
+      { id: 'cloudflare-net', label: 'Cloudflare CDN/WAF' },
+      { id: 'traefik', label: 'Traefik' },
+      { id: 'nginx', label: 'NGINX' },
+      { id: 'letsencrypt', label: "Let's Encrypt" },
+      { id: 'cert-manager', label: 'Cert-Manager' },
+      { id: 'aws-waf', label: 'AWS WAF / Security Groups' },
+    ],
+  },
+  {
+    title: 'Databases & Storage',
+    items: [
+      { id: 'aws-rds-db', label: 'AWS RDS' },
+      { id: 'gcp-sql-db', label: 'GCP Cloud SQL' },
+      { id: 'azure-sql-db', label: 'Azure SQL' },
+      { id: 'mongodb', label: 'MongoDB Atlas' },
+      { id: 'neon', label: 'Neon / Supabase' },
+      { id: 'planetscale', label: 'PlanetScale' },
+      { id: 'redis', label: 'Redis / Upstash' },
+      { id: 'minio', label: 'MinIO / S3 / GCS' },
+    ],
+  },
+  {
+    title: 'Git Repositories',
+    items: [
+      { id: 'github', label: 'GitHub' },
+      { id: 'gitlab', label: 'GitLab' },
+      { id: 'bitbucket-git', label: 'Bitbucket' },
+    ],
+  },
+  {
+    title: 'Serverless Platforms',
+    items: [
+      { id: 'aws-lambda-srv', label: 'AWS Lambda' },
+      { id: 'gcp-functions', label: 'Google Cloud Functions' },
+      { id: 'azure-functions-srv', label: 'Azure Functions' },
+      { id: 'vercel-functions', label: 'Vercel / Netlify Functions' },
+      { id: 'openfaas', label: 'OpenFaaS' },
+    ],
+  },
+  {
+    title: 'Message Queues & Events',
+    items: [
+      { id: 'kafka', label: 'Kafka' },
+      { id: 'rabbitmq', label: 'RabbitMQ' },
+      { id: 'sqs', label: 'AWS SQS' },
+      { id: 'pubsub', label: 'GCP Pub/Sub' },
+      { id: 'nats', label: 'NATS' },
+    ],
+  },
+  {
+    title: 'IaC Tools & Backends',
+    items: [
+      { id: 'terraform', label: 'Terraform' },
+      { id: 'pulumi', label: 'Pulumi' },
+      { id: 'terragrunt', label: 'Terragrunt' },
+      { id: 'packer', label: 'Packer' },
     ],
   },
 ];
