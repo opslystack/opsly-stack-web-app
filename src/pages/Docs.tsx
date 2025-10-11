@@ -230,14 +230,6 @@ const docSections = [
       { id: 'packer', label: 'Packer' },
     ],
   },
-  {
-    title: 'Support',
-    items: [
-      { id: 'support-contact', label: 'Contact Support' },
-      { id: 'support-faq', label: 'FAQ' },
-      { id: 'support-troubleshooting', label: 'Troubleshooting' },
-    ],
-  },
 ];
 
 const docContent: Record<string, { title: string; description: string; sections: Array<{ title: string; content: string; code?: string; language?: string }> }> = {
@@ -593,7 +585,7 @@ app.ec2_instance(name="web", instance_type="t3.micro", vpc=vpc)
 app.deploy()`;
 
 export default function Docs() {
-  const [expandedSections, setExpandedSections] = useState<string[]>(['Getting Started']);
+  const [expandedSections, setExpandedSections] = useState<string[]>([]);
   const [selectedDoc, setSelectedDoc] = useState('quickstart');
 
   const toggleSection = (section: string) => {
@@ -742,87 +734,6 @@ export default function Docs() {
                             <h3 className="font-medium text-green-600 dark:text-green-400 mb-2">✅ Resource Already Exists</h3>
                             <p className="text-sm text-muted-foreground">
                               Use the <code className="px-1.5 py-0.5 rounded bg-muted font-mono text-xs">--update</code> flag to update existing resources instead of creating new ones.
-                            </p>
-                          </div>
-                        </div>
-                      </section>
-                    )}
-
-                    {selectedDoc === 'support-contact' && (
-                      <section>
-                        <div className="space-y-6">
-                          <div className="p-6 border rounded-lg bg-card">
-                            <h3 className="text-xl font-semibold mb-4">Get in Touch</h3>
-                            <div className="space-y-3 text-muted-foreground">
-                              <p>📧 Email: <a href="mailto:support@opsly.dev" className="text-primary hover:underline">support@opsly.dev</a></p>
-                              <p>💬 Discord: <a href="#" className="text-primary hover:underline">Join our community</a></p>
-                              <p>🐦 Twitter: <a href="#" className="text-primary hover:underline">@opsly_dev</a></p>
-                            </div>
-                          </div>
-                          <div className="p-6 border rounded-lg bg-card">
-                            <h3 className="text-xl font-semibold mb-4">Enterprise Support</h3>
-                            <p className="text-muted-foreground mb-4">
-                              For dedicated support, SLA guarantees, and priority assistance, contact our enterprise team.
-                            </p>
-                            <a href="mailto:enterprise@opsly.dev" className="text-primary hover:underline font-medium">
-                              enterprise@opsly.dev
-                            </a>
-                          </div>
-                        </div>
-                      </section>
-                    )}
-
-                    {selectedDoc === 'support-faq' && (
-                      <section>
-                        <div className="space-y-4">
-                          <div className="p-4 border rounded-lg">
-                            <h3 className="font-semibold mb-2">What cloud providers does Opsly support?</h3>
-                            <p className="text-sm text-muted-foreground">
-                              Opsly supports AWS, GCP, Azure, DigitalOcean, Linode, Vultr, IBM Cloud, Oracle Cloud, and more.
-                            </p>
-                          </div>
-                          <div className="p-4 border rounded-lg">
-                            <h3 className="font-semibold mb-2">Can I use Opsly with existing infrastructure?</h3>
-                            <p className="text-sm text-muted-foreground">
-                              Yes! Opsly can import and manage existing infrastructure resources.
-                            </p>
-                          </div>
-                          <div className="p-4 border rounded-lg">
-                            <h3 className="font-semibold mb-2">Is there a free tier?</h3>
-                            <p className="text-sm text-muted-foreground">
-                              Yes, we offer a free tier for up to 3 projects. Perfect for learning and small projects.
-                            </p>
-                          </div>
-                        </div>
-                      </section>
-                    )}
-
-                    {selectedDoc === 'support-troubleshooting' && (
-                      <section>
-                        <div className="space-y-4">
-                          <div className="p-4 border border-amber-500/50 rounded-lg bg-amber-500/10">
-                            <h3 className="font-medium text-amber-600 dark:text-amber-400 mb-2">⚠️ Deployment Timeout</h3>
-                            <p className="text-sm text-muted-foreground mb-2">
-                              If your deployment times out, try increasing the timeout value or check your cloud provider's service limits.
-                            </p>
-                            <CodeBlock
-                              code="app.deploy(timeout=600)  # 10 minutes"
-                              language="python"
-                              showLineNumbers={false}
-                            />
-                          </div>
-                          
-                          <div className="p-4 border border-destructive/50 rounded-lg bg-destructive/10">
-                            <h3 className="font-medium text-destructive mb-2">❌ Permission Denied</h3>
-                            <p className="text-sm text-muted-foreground">
-                              Make sure your IAM user/service account has the necessary permissions for the resources you're trying to create.
-                            </p>
-                          </div>
-
-                          <div className="p-4 border border-blue-500/50 rounded-lg bg-blue-500/10">
-                            <h3 className="font-medium text-blue-600 dark:text-blue-400 mb-2">ℹ️ State Lock Error</h3>
-                            <p className="text-sm text-muted-foreground">
-                              If you encounter a state lock error, wait for any running operations to complete or force unlock if needed.
                             </p>
                           </div>
                         </div>

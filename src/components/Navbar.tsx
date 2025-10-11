@@ -12,6 +12,7 @@ const navigation = [
   { name: 'Product', href: '/product' },
   { name: 'Pricing', href: '/pricing' },
   { name: 'Community', href: '/community' },
+  { name: 'Support', href: '/support' },
 ];
 
 export const Navbar = () => {
