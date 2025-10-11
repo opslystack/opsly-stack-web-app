@@ -628,7 +628,7 @@ const docSections = [
 ];
 
 export default function Docs() {
-  const [expandedSections, setExpandedSections] = useState([]);
+  const [expandedSections, setExpandedSections] = useState(['Getting Started']);
   const [expandedSubsections, setExpandedSubsections] = useState([]);
   const [selectedDoc, setSelectedDoc] = useState('quickstart');
 
@@ -645,45 +645,51 @@ export default function Docs() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gray-50">
       <div className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8">
           <aside className="lg:sticky lg:top-20 h-fit">
             <div className="space-y-4">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input placeholder="Search docs..." className="pl-10" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <input 
+                  placeholder="Search docs..." 
+                  className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                />
               </div>
 
-              <ScrollArea className="h-[calc(100vh-200px)]">
+              <div className="h-[calc(100vh-200px)] overflow-y-auto">
                 <nav className="space-y-2">
                   {docSections.map((section) => (
-                    <div key={section.title} className="space-y-1">
+                    <div key={section.title} className="space-y-1 border-l-2 border-gray-200 pl-1">
                       <button
                         onClick={() => toggleSection(section.title)}
-                        className="flex items-center justify-between w-full px-3 py-2 text-sm font-medium rounded-md hover:bg-secondary transition-colors"
+                        className="flex items-center justify-between w-full px-4 py-2.5 text-sm font-semibold rounded-md hover:bg-gray-100 transition-colors text-gray-900"
                       >
                         {section.title}
                         {expandedSections.includes(section.title) ? (
-                          <ChevronDown className="h-4 w-4" />
+                          <ChevronDown className="h-4 w-4 text-gray-500" />
                         ) : (
-                          <ChevronRight className="h-4 w-4" />
+                          <ChevronRight className="h-4 w-4 text-gray-500" />
                         )}
                       </button>
                       
                       {expandedSections.includes(section.title) && (
-                        <div className="ml-2 space-y-1">
+                        <div className="ml-3 space-y-0.5 mt-1">
                           {section.items?.map((item) => (
                             <button
                               key={item.id}
                               onClick={() => setSelectedDoc(item.id)}
-                              className={`block w-full text-left px-3 py-2 text-sm rounded-md transition-colors ${
+                              className={`block w-full text-left px-4 py-2 text-sm rounded-md transition-all ${
                                 selectedDoc === item.id
-                                  ? 'bg-primary text-primary-foreground'
-                                  : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
+                                  ? 'bg-blue-600 text-white font-medium shadow-sm'
+                                  : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
                               }`}
                             >
-                              {item.label}
+                              <span className="flex items-center gap-2">
+                                <span className="w-1.5 h-1.5 rounded-full bg-current opacity-50"></span>
+                                {item.label}
+                              </span>
                             </button>
                           ))}
                           
@@ -691,27 +697,30 @@ export default function Docs() {
                             const key = `${section.title}::${subsection.title}`;
                             const open = expandedSubsections.includes(key);
                             return (
-                              <div key={subsection.title} className="ml-2 mt-2">
+                              <div key={subsection.title} className="ml-3 mt-3 border-l-2 border-gray-200 pl-2">
                                 <button
                                   onClick={() => toggleSubsection(key)}
-                                  className="flex items-center justify-between w-full px-3 py-1.5 text-xs font-medium rounded-md hover:bg-secondary transition-colors"
+                                  className="flex items-center justify-between w-full px-3 py-2 text-xs font-medium rounded-md hover:bg-gray-100 transition-colors text-gray-700"
                                 >
-                                  <span className="text-muted-foreground">{subsection.title}</span>
-                                  {open ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
+                                  <span className="uppercase tracking-wider">{subsection.title}</span>
+                                  {open ? <ChevronDown className="h-3.5 w-3.5 text-gray-500" /> : <ChevronRight className="h-3.5 w-3.5 text-gray-500" />}
                                 </button>
                                 {open && (
-                                  <div className="mt-1 space-y-1">
+                                  <div className="mt-1 space-y-0.5 ml-1">
                                     {subsection.items.map((item) => (
                                       <button
                                         key={item.id}
                                         onClick={() => setSelectedDoc(item.id)}
-                                        className={`block w-full text-left px-3 py-2 text-sm rounded-md transition-colors ${
+                                        className={`block w-full text-left px-4 py-2 text-sm rounded-md transition-all ${
                                           selectedDoc === item.id
-                                            ? 'bg-primary text-primary-foreground'
-                                            : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
+                                            ? 'bg-blue-600 text-white font-medium shadow-sm'
+                                            : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
                                         }`}
                                       >
-                                        {item.label}
+                                        <span className="flex items-center gap-2">
+                                          <span className="w-1 h-1 rounded-full bg-current opacity-40"></span>
+                                          {item.label}
+                                        </span>
                                       </button>
                                     ))}
                                   </div>
@@ -724,15 +733,15 @@ export default function Docs() {
                     </div>
                   ))}
                 </nav>
-              </ScrollArea>
+              </div>
             </div>
           </aside>
 
           <main className="space-y-8">
             <div className="text-center py-12">
-              <h2 className="text-2xl font-semibold mb-2">Documentation Coming Soon</h2>
-              <p className="text-muted-foreground">
-                This section is currently under development. Selected: {selectedDoc}
+              <h2 className="text-2xl font-semibold mb-2 text-gray-900">Documentation Coming Soon</h2>
+              <p className="text-gray-600">
+                This section is currently under development. Selected: <span className="font-mono text-blue-600">{selectedDoc}</span>
               </p>
             </div>
           </main>
