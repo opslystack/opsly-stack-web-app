@@ -586,6 +586,7 @@ app.deploy()`;
 
 export default function Docs() {
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
+  const [expandedSubsections, setExpandedSubsections] = useState<string[]>([]);
   const [selectedDoc, setSelectedDoc] = useState('quickstart');
 
   const toggleSection = (section: string) => {
@@ -593,6 +594,14 @@ export default function Docs() {
       prev.includes(section)
         ? prev.filter(s => s !== section)
         : [...prev, section]
+    );
+  };
+
+  const toggleSubsection = (key: string) => {
+    setExpandedSubsections(prev =>
+      prev.includes(key)
+        ? prev.filter(k => k !== key)
+        : [...prev, key]
     );
   };
 
@@ -643,26 +652,38 @@ export default function Docs() {
                             </button>
                           ))}
                           
-                          {section.subsections?.map((subsection) => (
-                            <div key={subsection.title} className="ml-2 space-y-1 mt-2">
-                              <div className="px-3 py-1 text-xs font-medium text-muted-foreground">
-                                {subsection.title}
-                              </div>
-                              {subsection.items.map((item) => (
+                          {section.subsections?.map((subsection) => {
+                            const key = `${section.title}::${subsection.title}`;
+                            const open = expandedSubsections.includes(key);
+                            return (
+                              <div key={subsection.title} className="ml-2 mt-2">
                                 <button
-                                  key={item.id}
-                                  onClick={() => setSelectedDoc(item.id)}
-                                  className={`block w-full text-left px-3 py-2 text-sm rounded-md transition-colors ${
-                                    selectedDoc === item.id
-                                      ? 'bg-primary text-primary-foreground'
-                                      : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
-                                  }`}
+                                  onClick={() => toggleSubsection(key)}
+                                  className="flex items-center justify-between w-full px-3 py-1.5 text-xs font-medium rounded-md hover:bg-secondary transition-colors"
                                 >
-                                  {item.label}
+                                  <span className="text-muted-foreground">{subsection.title}</span>
+                                  {open ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
                                 </button>
-                              ))}
-                            </div>
-                          ))}
+                                {open && (
+                                  <div className="mt-1 space-y-1">
+                                    {subsection.items.map((item) => (
+                                      <button
+                                        key={item.id}
+                                        onClick={() => setSelectedDoc(item.id)}
+                                        className={`block w-full text-left px-3 py-2 text-sm rounded-md transition-colors ${
+                                          selectedDoc === item.id
+                                            ? 'bg-primary text-primary-foreground'
+                                            : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
+                                        }`}
+                                      >
+                                        {item.label}
+                                      </button>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
                         </div>
                       )}
                     </div>
