@@ -33,16 +33,16 @@ const App = () => (
               <Navbar />
               <main className="flex-1">
                 <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/docs" element={<Docs />} />
-            <Route path="/builder" element={<Builder />} />
-            <Route path="/product" element={<Product />} />
-            <Route path="/pricing" element={<Pricing />} />
-            <Route path="/community" element={<Community />} />
-            <Route path="/support" element={<Support />} />
-            <Route path="/auth" element={<Auth />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="*" element={<NotFound />} />
+                  <Route path="/" element={<Home />} />
+                  <Route path="/docs" element={<Docs />} />
+                  <Route path="/builder" element={<Builder />} />
+                  <Route path="/product" element={<Product />} />
+                  <Route path="/pricing" element={<Pricing />} />
+                  <Route path="/community" element={<Community />} />
+                  <Route path="/support" element={<Support />} />
+                  <Route path="/auth" element={<Auth />} />
+                  <Route path="/dashboard" element={<Dashboard />} />
+                  <Route path="*" element={<NotFound />} />
                 </Routes>
               </main>
               <Footer />
