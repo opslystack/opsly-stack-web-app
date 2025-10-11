@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Search, ChevronRight, ChevronDown } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-import { CodeBlock } from '@/components/CodeBlock';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 const docSections = [
@@ -117,507 +116,543 @@ const docSections = [
   },
   {
     title: 'Configuration Management',
-    items: [
-      { id: 'ansible', label: 'Ansible' },
-      { id: 'chef', label: 'Chef' },
-      { id: 'puppet', label: 'Puppet' },
-      { id: 'saltstack', label: 'SaltStack' },
+    subsections: [
+      {
+        title: 'Ansible',
+        items: [
+          { id: 'ansible-playbooks', label: 'Playbooks' },
+          { id: 'ansible-roles', label: 'Roles' },
+          { id: 'ansible-inventory', label: 'Inventory' },
+          { id: 'ansible-vault', label: 'Vault' },
+        ],
+      },
+      {
+        title: 'Chef',
+        items: [
+          { id: 'chef-cookbooks', label: 'Cookbooks' },
+          { id: 'chef-recipes', label: 'Recipes' },
+          { id: 'chef-nodes', label: 'Nodes' },
+        ],
+      },
+      {
+        title: 'Puppet',
+        items: [
+          { id: 'puppet-manifests', label: 'Manifests' },
+          { id: 'puppet-modules', label: 'Modules' },
+          { id: 'puppet-agents', label: 'Agents' },
+        ],
+      },
+      {
+        title: 'SaltStack',
+        items: [
+          { id: 'salt-states', label: 'States' },
+          { id: 'salt-pillars', label: 'Pillars' },
+          { id: 'salt-grains', label: 'Grains' },
+        ],
+      },
     ],
   },
   {
     title: 'Containers & Orchestration',
-    items: [
-      { id: 'docker', label: 'Docker' },
-      { id: 'docker-compose', label: 'Docker Compose' },
-      { id: 'kubernetes', label: 'Kubernetes' },
-      { id: 'helm', label: 'Helm' },
-      { id: 'ecs', label: 'ECS/EKS/AKS/GKE' },
-      { id: 'nomad', label: 'Nomad' },
+    subsections: [
+      {
+        title: 'Docker',
+        items: [
+          { id: 'docker-build', label: 'Build Images' },
+          { id: 'docker-run', label: 'Run Containers' },
+          { id: 'docker-networks', label: 'Networks' },
+          { id: 'docker-volumes', label: 'Volumes' },
+        ],
+      },
+      {
+        title: 'Docker Compose',
+        items: [
+          { id: 'compose-services', label: 'Services' },
+          { id: 'compose-networks', label: 'Networks' },
+          { id: 'compose-volumes', label: 'Volumes' },
+        ],
+      },
+      {
+        title: 'Kubernetes',
+        items: [
+          { id: 'k8s-deployments', label: 'Deployments' },
+          { id: 'k8s-services', label: 'Services' },
+          { id: 'k8s-ingress', label: 'Ingress' },
+          { id: 'k8s-configmaps', label: 'ConfigMaps' },
+        ],
+      },
+      {
+        title: 'Helm',
+        items: [
+          { id: 'helm-charts', label: 'Charts' },
+          { id: 'helm-releases', label: 'Releases' },
+          { id: 'helm-repos', label: 'Repositories' },
+        ],
+      },
+      {
+        title: 'Nomad',
+        items: [
+          { id: 'nomad-jobs', label: 'Jobs' },
+          { id: 'nomad-tasks', label: 'Tasks' },
+          { id: 'nomad-cluster', label: 'Cluster' },
+        ],
+      },
     ],
   },
   {
     title: 'CI/CD Platforms',
-    items: [
-      { id: 'github-actions', label: 'GitHub Actions' },
-      { id: 'gitlab-ci', label: 'GitLab CI/CD' },
-      { id: 'jenkins', label: 'Jenkins' },
-      { id: 'circleci', label: 'CircleCI' },
-      { id: 'travis', label: 'Travis CI' },
-      { id: 'bitbucket', label: 'Bitbucket Pipelines' },
-      { id: 'azure-devops', label: 'Azure DevOps' },
+    subsections: [
+      {
+        title: 'GitHub Actions',
+        items: [
+          { id: 'github-workflows', label: 'Workflows' },
+          { id: 'github-jobs', label: 'Jobs' },
+          { id: 'github-secrets', label: 'Secrets' },
+        ],
+      },
+      {
+        title: 'GitLab CI/CD',
+        items: [
+          { id: 'gitlab-pipelines', label: 'Pipelines' },
+          { id: 'gitlab-runners', label: 'Runners' },
+          { id: 'gitlab-variables', label: 'Variables' },
+        ],
+      },
+      {
+        title: 'Jenkins',
+        items: [
+          { id: 'jenkins-pipelines', label: 'Pipelines' },
+          { id: 'jenkins-jobs', label: 'Jobs' },
+          { id: 'jenkins-plugins', label: 'Plugins' },
+        ],
+      },
+      {
+        title: 'CircleCI',
+        items: [
+          { id: 'circleci-config', label: 'Configuration' },
+          { id: 'circleci-orbs', label: 'Orbs' },
+          { id: 'circleci-workflows', label: 'Workflows' },
+        ],
+      },
+      {
+        title: 'Azure DevOps',
+        items: [
+          { id: 'azure-pipelines', label: 'Pipelines' },
+          { id: 'azure-repos', label: 'Repos' },
+          { id: 'azure-artifacts', label: 'Artifacts' },
+        ],
+      },
     ],
   },
   {
     title: 'Secret Management & IAM',
-    items: [
-      { id: 'vault', label: 'HashiCorp Vault' },
-      { id: 'aws-secrets', label: 'AWS Secrets Manager' },
-      { id: 'azure-kv', label: 'Azure Key Vault' },
-      { id: 'gcp-secrets', label: 'GCP Secret Manager' },
-      { id: 'sops', label: 'SOPS / Sealed Secrets' },
+    subsections: [
+      {
+        title: 'HashiCorp Vault',
+        items: [
+          { id: 'vault-secrets', label: 'Secrets Engine' },
+          { id: 'vault-auth', label: 'Auth Methods' },
+          { id: 'vault-policies', label: 'Policies' },
+        ],
+      },
+      {
+        title: 'AWS Secrets Manager',
+        items: [
+          { id: 'aws-secrets-create', label: 'Create Secrets' },
+          { id: 'aws-secrets-rotate', label: 'Rotation' },
+          { id: 'aws-secrets-retrieve', label: 'Retrieve' },
+        ],
+      },
+      {
+        title: 'Azure Key Vault',
+        items: [
+          { id: 'azure-kv-secrets', label: 'Secrets' },
+          { id: 'azure-kv-keys', label: 'Keys' },
+          { id: 'azure-kv-certs', label: 'Certificates' },
+        ],
+      },
+      {
+        title: 'GCP Secret Manager',
+        items: [
+          { id: 'gcp-secrets-create', label: 'Create Secrets' },
+          { id: 'gcp-secrets-versions', label: 'Versions' },
+          { id: 'gcp-secrets-access', label: 'Access Control' },
+        ],
+      },
+      {
+        title: 'SOPS',
+        items: [
+          { id: 'sops-encrypt', label: 'Encryption' },
+          { id: 'sops-decrypt', label: 'Decryption' },
+          { id: 'sops-sealed', label: 'Sealed Secrets' },
+        ],
+      },
     ],
   },
   {
     title: 'Observability & Monitoring',
-    items: [
-      { id: 'prometheus', label: 'Prometheus + Grafana' },
-      { id: 'datadog', label: 'Datadog' },
-      { id: 'newrelic', label: 'New Relic' },
-      { id: 'cloudwatch', label: 'AWS CloudWatch' },
-      { id: 'elk', label: 'ELK Stack' },
-      { id: 'sentry', label: 'Sentry' },
-      { id: 'opentelemetry', label: 'OpenTelemetry' },
+    subsections: [
+      {
+        title: 'Prometheus & Grafana',
+        items: [
+          { id: 'prometheus-metrics', label: 'Metrics Collection' },
+          { id: 'prometheus-alerts', label: 'Alerting Rules' },
+          { id: 'grafana-dashboards', label: 'Dashboards' },
+        ],
+      },
+      {
+        title: 'Datadog',
+        items: [
+          { id: 'datadog-agents', label: 'Agents' },
+          { id: 'datadog-monitors', label: 'Monitors' },
+          { id: 'datadog-apm', label: 'APM' },
+        ],
+      },
+      {
+        title: 'New Relic',
+        items: [
+          { id: 'newrelic-apm', label: 'APM' },
+          { id: 'newrelic-infra', label: 'Infrastructure' },
+          { id: 'newrelic-alerts', label: 'Alerts' },
+        ],
+      },
+      {
+        title: 'AWS CloudWatch',
+        items: [
+          { id: 'cloudwatch-logs', label: 'Logs' },
+          { id: 'cloudwatch-metrics', label: 'Metrics' },
+          { id: 'cloudwatch-alarms', label: 'Alarms' },
+        ],
+      },
+      {
+        title: 'ELK Stack',
+        items: [
+          { id: 'elk-elasticsearch', label: 'Elasticsearch' },
+          { id: 'elk-logstash', label: 'Logstash' },
+          { id: 'elk-kibana', label: 'Kibana' },
+        ],
+      },
+      {
+        title: 'Sentry',
+        items: [
+          { id: 'sentry-errors', label: 'Error Tracking' },
+          { id: 'sentry-performance', label: 'Performance' },
+          { id: 'sentry-releases', label: 'Releases' },
+        ],
+      },
+      {
+        title: 'OpenTelemetry',
+        items: [
+          { id: 'otel-traces', label: 'Traces' },
+          { id: 'otel-metrics', label: 'Metrics' },
+          { id: 'otel-logs', label: 'Logs' },
+        ],
+      },
     ],
   },
   {
     title: 'Networking & Security',
-    items: [
-      { id: 'cloudflare-net', label: 'Cloudflare CDN/WAF' },
-      { id: 'traefik', label: 'Traefik' },
-      { id: 'nginx', label: 'NGINX' },
-      { id: 'letsencrypt', label: "Let's Encrypt" },
-      { id: 'cert-manager', label: 'Cert-Manager' },
-      { id: 'aws-waf', label: 'AWS WAF / Security Groups' },
+    subsections: [
+      {
+        title: 'Cloudflare',
+        items: [
+          { id: 'cloudflare-dns', label: 'DNS Management' },
+          { id: 'cloudflare-cdn', label: 'CDN' },
+          { id: 'cloudflare-waf', label: 'WAF Rules' },
+        ],
+      },
+      {
+        title: 'Traefik',
+        items: [
+          { id: 'traefik-routes', label: 'Routes' },
+          { id: 'traefik-middleware', label: 'Middleware' },
+          { id: 'traefik-tls', label: 'TLS Config' },
+        ],
+      },
+      {
+        title: 'NGINX',
+        items: [
+          { id: 'nginx-server', label: 'Server Blocks' },
+          { id: 'nginx-proxy', label: 'Reverse Proxy' },
+          { id: 'nginx-lb', label: 'Load Balancing' },
+        ],
+      },
+      {
+        title: "Let's Encrypt",
+        items: [
+          { id: 'letsencrypt-certs', label: 'Certificates' },
+          { id: 'letsencrypt-renewal', label: 'Auto Renewal' },
+        ],
+      },
+      {
+        title: 'Cert-Manager',
+        items: [
+          { id: 'certmgr-issuers', label: 'Issuers' },
+          { id: 'certmgr-certs', label: 'Certificates' },
+        ],
+      },
+      {
+        title: 'AWS Security',
+        items: [
+          { id: 'aws-waf-rules', label: 'WAF Rules' },
+          { id: 'aws-sg', label: 'Security Groups' },
+          { id: 'aws-nacl', label: 'Network ACLs' },
+        ],
+      },
     ],
   },
   {
     title: 'Databases & Storage',
-    items: [
-      { id: 'aws-rds-db', label: 'AWS RDS' },
-      { id: 'gcp-sql-db', label: 'GCP Cloud SQL' },
-      { id: 'azure-sql-db', label: 'Azure SQL' },
-      { id: 'mongodb', label: 'MongoDB Atlas' },
-      { id: 'neon', label: 'Neon / Supabase' },
-      { id: 'planetscale', label: 'PlanetScale' },
-      { id: 'redis', label: 'Redis / Upstash' },
-      { id: 'minio', label: 'MinIO / S3 / GCS' },
+    subsections: [
+      {
+        title: 'AWS RDS',
+        items: [
+          { id: 'rds-instances', label: 'Instances' },
+          { id: 'rds-replicas', label: 'Read Replicas' },
+          { id: 'rds-snapshots', label: 'Snapshots' },
+        ],
+      },
+      {
+        title: 'GCP Cloud SQL',
+        items: [
+          { id: 'cloudsql-instances', label: 'Instances' },
+          { id: 'cloudsql-replicas', label: 'Replicas' },
+          { id: 'cloudsql-backup', label: 'Backups' },
+        ],
+      },
+      {
+        title: 'Azure SQL',
+        items: [
+          { id: 'azuresql-db', label: 'Databases' },
+          { id: 'azuresql-pools', label: 'Elastic Pools' },
+          { id: 'azuresql-backup', label: 'Backups' },
+        ],
+      },
+      {
+        title: 'MongoDB Atlas',
+        items: [
+          { id: 'mongodb-clusters', label: 'Clusters' },
+          { id: 'mongodb-users', label: 'Users' },
+          { id: 'mongodb-backup', label: 'Backups' },
+        ],
+      },
+      {
+        title: 'Neon / Supabase',
+        items: [
+          { id: 'neon-projects', label: 'Projects' },
+          { id: 'supabase-auth', label: 'Auth' },
+          { id: 'supabase-storage', label: 'Storage' },
+        ],
+      },
+      {
+        title: 'PlanetScale',
+        items: [
+          { id: 'planetscale-db', label: 'Databases' },
+          { id: 'planetscale-branches', label: 'Branches' },
+          { id: 'planetscale-deploys', label: 'Deploy Requests' },
+        ],
+      },
+      {
+        title: 'Redis',
+        items: [
+          { id: 'redis-instances', label: 'Instances' },
+          { id: 'redis-cluster', label: 'Cluster Mode' },
+          { id: 'upstash-redis', label: 'Upstash Redis' },
+        ],
+      },
+      {
+        title: 'Object Storage',
+        items: [
+          { id: 'minio-buckets', label: 'MinIO Buckets' },
+          { id: 's3-buckets', label: 'S3 Buckets' },
+          { id: 'gcs-buckets', label: 'GCS Buckets' },
+        ],
+      },
     ],
   },
   {
     title: 'Git Repositories',
-    items: [
-      { id: 'github', label: 'GitHub' },
-      { id: 'gitlab', label: 'GitLab' },
-      { id: 'bitbucket-git', label: 'Bitbucket' },
+    subsections: [
+      {
+        title: 'GitHub',
+        items: [
+          { id: 'github-repos', label: 'Repositories' },
+          { id: 'github-branches', label: 'Branches' },
+          { id: 'github-prs', label: 'Pull Requests' },
+        ],
+      },
+      {
+        title: 'GitLab',
+        items: [
+          { id: 'gitlab-projects', label: 'Projects' },
+          { id: 'gitlab-mrs', label: 'Merge Requests' },
+          { id: 'gitlab-registry', label: 'Container Registry' },
+        ],
+      },
+      {
+        title: 'Bitbucket',
+        items: [
+          { id: 'bitbucket-repos', label: 'Repositories' },
+          { id: 'bitbucket-prs', label: 'Pull Requests' },
+          { id: 'bitbucket-pipelines', label: 'Pipelines' },
+        ],
+      },
     ],
   },
   {
     title: 'Serverless Platforms',
-    items: [
-      { id: 'aws-lambda-srv', label: 'AWS Lambda' },
-      { id: 'gcp-functions', label: 'Google Cloud Functions' },
-      { id: 'azure-functions-srv', label: 'Azure Functions' },
-      { id: 'vercel-functions', label: 'Vercel / Netlify Functions' },
-      { id: 'openfaas', label: 'OpenFaaS' },
+    subsections: [
+      {
+        title: 'AWS Lambda',
+        items: [
+          { id: 'lambda-functions', label: 'Functions' },
+          { id: 'lambda-layers', label: 'Layers' },
+          { id: 'lambda-triggers', label: 'Triggers' },
+        ],
+      },
+      {
+        title: 'Google Cloud Functions',
+        items: [
+          { id: 'gcf-deploy', label: 'Deploy Functions' },
+          { id: 'gcf-triggers', label: 'Triggers' },
+          { id: 'gcf-runtime', label: 'Runtimes' },
+        ],
+      },
+      {
+        title: 'Azure Functions',
+        items: [
+          { id: 'azure-func-deploy', label: 'Deploy' },
+          { id: 'azure-func-bindings', label: 'Bindings' },
+          { id: 'azure-func-triggers', label: 'Triggers' },
+        ],
+      },
+      {
+        title: 'Edge Functions',
+        items: [
+          { id: 'vercel-edge', label: 'Vercel Functions' },
+          { id: 'netlify-edge', label: 'Netlify Functions' },
+        ],
+      },
+      {
+        title: 'OpenFaaS',
+        items: [
+          { id: 'openfaas-deploy', label: 'Deploy Functions' },
+          { id: 'openfaas-gateway', label: 'Gateway' },
+          { id: 'openfaas-scale', label: 'Auto-scaling' },
+        ],
+      },
     ],
   },
   {
     title: 'Message Queues & Events',
-    items: [
-      { id: 'kafka', label: 'Kafka' },
-      { id: 'rabbitmq', label: 'RabbitMQ' },
-      { id: 'sqs', label: 'AWS SQS' },
-      { id: 'pubsub', label: 'GCP Pub/Sub' },
-      { id: 'nats', label: 'NATS' },
+    subsections: [
+      {
+        title: 'Apache Kafka',
+        items: [
+          { id: 'kafka-topics', label: 'Topics' },
+          { id: 'kafka-producers', label: 'Producers' },
+          { id: 'kafka-consumers', label: 'Consumers' },
+        ],
+      },
+      {
+        title: 'RabbitMQ',
+        items: [
+          { id: 'rabbitmq-queues', label: 'Queues' },
+          { id: 'rabbitmq-exchanges', label: 'Exchanges' },
+          { id: 'rabbitmq-bindings', label: 'Bindings' },
+        ],
+      },
+      {
+        title: 'AWS SQS',
+        items: [
+          { id: 'sqs-queues', label: 'Queues' },
+          { id: 'sqs-fifo', label: 'FIFO Queues' },
+          { id: 'sqs-dlq', label: 'Dead Letter Queues' },
+        ],
+      },
+      {
+        title: 'GCP Pub/Sub',
+        items: [
+          { id: 'pubsub-topics', label: 'Topics' },
+          { id: 'pubsub-subscriptions', label: 'Subscriptions' },
+          { id: 'pubsub-schemas', label: 'Schemas' },
+        ],
+      },
+      {
+        title: 'NATS',
+        items: [
+          { id: 'nats-streams', label: 'Streams' },
+          { id: 'nats-subjects', label: 'Subjects' },
+          { id: 'nats-jetstream', label: 'JetStream' },
+        ],
+      },
     ],
   },
   {
     title: 'IaC Tools & Backends',
-    items: [
-      { id: 'terraform', label: 'Terraform' },
-      { id: 'pulumi', label: 'Pulumi' },
-      { id: 'terragrunt', label: 'Terragrunt' },
-      { id: 'packer', label: 'Packer' },
+    subsections: [
+      {
+        title: 'Terraform',
+        items: [
+          { id: 'terraform-providers', label: 'Providers' },
+          { id: 'terraform-modules', label: 'Modules' },
+          { id: 'terraform-state', label: 'State Management' },
+        ],
+      },
+      {
+        title: 'Pulumi',
+        items: [
+          { id: 'pulumi-stacks', label: 'Stacks' },
+          { id: 'pulumi-resources', label: 'Resources' },
+          { id: 'pulumi-config', label: 'Configuration' },
+        ],
+      },
+      {
+        title: 'Terragrunt',
+        items: [
+          { id: 'terragrunt-config', label: 'Configuration' },
+          { id: 'terragrunt-dependencies', label: 'Dependencies' },
+          { id: 'terragrunt-remote', label: 'Remote State' },
+        ],
+      },
+      {
+        title: 'Packer',
+        items: [
+          { id: 'packer-templates', label: 'Templates' },
+          { id: 'packer-builders', label: 'Builders' },
+          { id: 'packer-provisioners', label: 'Provisioners' },
+        ],
+      },
     ],
   },
 ];
 
-const docContent: Record<string, { title: string; description: string; sections: Array<{ title: string; content: string; code?: string; language?: string }> }> = {
-  quickstart: {
-    title: 'Quickstart Guide',
-    description: 'Get started with Opsly in just a few minutes',
-    sections: [
-      {
-        title: 'Installation',
-        content: 'Install Opsly using pip. Python 3.8 or higher is required.',
-        code: 'pip install opsly',
-        language: 'bash'
-      },
-      {
-        title: 'Your First Project',
-        content: 'Create a new infrastructure project and deploy your first resources.',
-        code: `# Initialize a new project
-opsly init my-infrastructure
-
-# Create your infrastructure
-from opsly import Infrastructure
-
-app = Infrastructure("my-app")
-vpc = app.vpc(name="main-vpc", cidr="10.0.0.0/16")
-app.ec2_instance(name="web", instance_type="t3.micro", vpc=vpc)
-
-# Deploy
-app.deploy()`,
-        language: 'python'
-      }
-    ]
-  },
-  'aws-ec2': {
-    title: 'AWS EC2',
-    description: 'Launch and manage EC2 instances',
-    sections: [
-      {
-        title: 'Create EC2 Instance',
-        content: 'Launch a new EC2 instance with custom configuration.',
-        code: `from opsly.aws import AWS
-
-aws = AWS(region="us-east-1")
-
-# Create VPC first
-vpc = aws.vpc(
-    name="my-vpc",
-    cidr="10.0.0.0/16"
-)
-
-# Create subnet
-subnet = aws.subnet(
-    name="public-subnet",
-    vpc=vpc,
-    cidr="10.0.1.0/24",
-    availability_zone="us-east-1a"
-)
-
-# Launch EC2 instance
-instance = aws.ec2_instance(
-    name="web-server",
-    instance_type="t3.micro",
-    ami="ami-0c55b159cbfafe1f0",
-    subnet=subnet,
-    key_name="my-key",
-    tags={"Environment": "Production"}
-)`,
-        language: 'python'
-      },
-      {
-        title: 'Auto Scaling Group',
-        content: 'Configure auto-scaling for your EC2 instances.',
-        code: `# Create launch template
-template = aws.launch_template(
-    name="web-template",
-    instance_type="t3.micro",
-    ami="ami-0c55b159cbfafe1f0"
-)
-
-# Create auto-scaling group
-asg = aws.auto_scaling_group(
-    name="web-asg",
-    launch_template=template,
-    min_size=2,
-    max_size=10,
-    desired_capacity=3,
-    vpc_zones=[subnet]
-)`,
-        language: 'python'
-      }
-    ]
-  },
-  'aws-rds': {
-    title: 'AWS RDS',
-    description: 'Manage relational databases with AWS RDS',
-    sections: [
-      {
-        title: 'Create RDS Instance',
-        content: 'Launch a PostgreSQL database instance.',
-        code: `db = aws.rds_instance(
-    name="app-database",
-    engine="postgres",
-    engine_version="14.7",
-    instance_class="db.t3.micro",
-    allocated_storage=20,
-    db_name="myapp",
-    username="admin",
-    password="SecurePassword123!",
-    vpc=vpc,
-    publicly_accessible=False
-)`,
-        language: 'python'
-      },
-      {
-        title: 'Create Read Replica',
-        content: 'Set up a read replica for better performance.',
-        code: `replica = aws.rds_replica(
-    name="app-database-replica",
-    source_db=db,
-    instance_class="db.t3.micro"
-)`,
-        language: 'python'
-      }
-    ]
-  },
-  'aws-s3': {
-    title: 'AWS S3',
-    description: 'Object storage and static website hosting',
-    sections: [
-      {
-        title: 'Create S3 Bucket',
-        content: 'Create a bucket for storing files.',
-        code: `bucket = aws.s3_bucket(
-    name="my-app-assets",
-    versioning=True,
-    encryption="AES256"
-)
-
-# Configure bucket policy
-bucket.policy({
-    "Version": "2012-10-17",
-    "Statement": [{
-        "Effect": "Allow",
-        "Principal": "*",
-        "Action": "s3:GetObject",
-        "Resource": f"{bucket.arn}/*"
-    }]
-})`,
-        language: 'python'
-      }
-    ]
-  },
-  'aws-lambda': {
-    title: 'AWS Lambda',
-    description: 'Serverless function deployment',
-    sections: [
-      {
-        title: 'Deploy Lambda Function',
-        content: 'Create and deploy a serverless function.',
-        code: `lambda_fn = aws.lambda_function(
-    name="image-processor",
-    runtime="python3.11",
-    handler="index.handler",
-    code="./lambda",
-    memory=512,
-    timeout=60,
-    environment={
-        "BUCKET_NAME": bucket.name
-    }
-)
-
-# Add S3 trigger
-lambda_fn.add_s3_trigger(bucket, events=["s3:ObjectCreated:*"])`,
-        language: 'python'
-      }
-    ]
-  },
-  'gcp-compute': {
-    title: 'GCP Compute Engine',
-    description: 'Virtual machine instances on Google Cloud',
-    sections: [
-      {
-        title: 'Create VM Instance',
-        content: 'Launch a Compute Engine instance.',
-        code: `from opsly.gcp import GCP
-
-gcp = GCP(project="my-project", region="us-central1")
-
-instance = gcp.compute_instance(
-    name="web-server",
-    machine_type="e2-micro",
-    zone="us-central1-a",
-    image="debian-cloud/debian-11",
-    network="default",
-    tags=["web", "production"]
-)`,
-        language: 'python'
-      }
-    ]
-  },
-  'docker': {
-    title: 'Docker',
-    description: 'Containerize and deploy applications',
-    sections: [
-      {
-        title: 'Build and Deploy Container',
-        content: 'Create a Docker container from your application.',
-        code: `from opsly.docker import Docker
-
-docker = Docker()
-
-# Build image
-image = docker.build_image(
-    name="myapp",
-    tag="v1.0",
-    dockerfile="./Dockerfile",
-    context="."
-)
-
-# Run container
-container = docker.run(
-    image=image,
-    name="myapp-container",
-    ports={"80": "8080"},
-    environment={
-        "NODE_ENV": "production"
-    }
-)`,
-        language: 'python'
-      }
-    ]
-  },
-  'kubernetes': {
-    title: 'Kubernetes',
-    description: 'Deploy and orchestrate containers at scale',
-    sections: [
-      {
-        title: 'Deploy to Kubernetes',
-        content: 'Create a deployment with services.',
-        code: `from opsly.kubernetes import K8s
-
-k8s = K8s(context="production")
-
-# Create deployment
-deployment = k8s.deployment(
-    name="web-app",
-    replicas=3,
-    image="myapp:v1.0",
-    ports=[8080],
-    env={
-        "DATABASE_URL": db.connection_string
-    }
-)
-
-# Create service
-service = k8s.service(
-    name="web-app-svc",
-    deployment=deployment,
-    type="LoadBalancer",
-    port=80,
-    target_port=8080
-)`,
-        language: 'python'
-      }
-    ]
-  },
-  'github-actions': {
-    title: 'GitHub Actions',
-    description: 'Automated CI/CD pipelines',
-    sections: [
-      {
-        title: 'Create CI/CD Pipeline',
-        content: 'Set up automated deployment workflow.',
-        code: `from opsly.cicd import GitHubActions
-
-gh = GitHubActions(repo="myorg/myapp")
-
-pipeline = gh.workflow(
-    name="Deploy to Production",
-    on=["push"],
-    branches=["main"]
-)
-
-pipeline.job("build", [
-    gh.step.checkout(),
-    gh.step.setup_node(version="18"),
-    gh.step.run("npm install"),
-    gh.step.run("npm run build"),
-    gh.step.run("npm test")
-])
-
-pipeline.job("deploy", [
-    gh.step.deploy_to_aws(
-        instance=instance,
-        build_dir="./dist"
-    )
-], needs=["build"])`,
-        language: 'python'
-      }
-    ]
-  },
-  'ansible': {
-    title: 'Ansible',
-    description: 'Configuration management and automation',
-    sections: [
-      {
-        title: 'Configure Servers',
-        content: 'Use Ansible to configure your infrastructure.',
-        code: `from opsly.config import Ansible
-
-ansible = Ansible()
-
-# Create playbook
-playbook = ansible.playbook(
-    name="web-setup",
-    hosts=[instance]
-)
-
-# Add tasks
-playbook.task(
-    name="Install nginx",
-    module="apt",
-    params={"name": "nginx", "state": "present"}
-)
-
-playbook.task(
-    name="Start nginx",
-    module="service",
-    params={"name": "nginx", "state": "started"}
-)
-
-# Execute
-playbook.run()`,
-        language: 'python'
-      }
-    ]
-  }
-};
-
-const quickstartCode = `# Install Opsly CLI
-pip install opsly
-
-# Initialize a new project
-opsly init my-infrastructure
-
-# Create your infrastructure
-from opsly import Infrastructure
-
-app = Infrastructure("my-app")
-vpc = app.vpc(name="main-vpc", cidr="10.0.0.0/16")
-app.ec2_instance(name="web", instance_type="t3.micro", vpc=vpc)
-
-# Deploy
-app.deploy()`;
-
 export default function Docs() {
-  const [expandedSections, setExpandedSections] = useState<string[]>([]);
-  const [expandedSubsections, setExpandedSubsections] = useState<string[]>([]);
+  const [expandedSections, setExpandedSections] = useState([]);
+  const [expandedSubsections, setExpandedSubsections] = useState([]);
   const [selectedDoc, setSelectedDoc] = useState('quickstart');
 
-  const toggleSection = (section: string) => {
+  const toggleSection = (section) => {
     setExpandedSections(prev =>
-      prev.includes(section)
-        ? prev.filter(s => s !== section)
-        : [...prev, section]
+      prev.includes(section) ? prev.filter(s => s !== section) : [...prev, section]
     );
   };
 
-  const toggleSubsection = (key: string) => {
+  const toggleSubsection = (key) => {
     setExpandedSubsections(prev =>
-      prev.includes(key)
-        ? prev.filter(k => k !== key)
-        : [...prev, key]
+      prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key]
     );
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8">
-          {/* Sidebar */}
           <aside className="lg:sticky lg:top-20 h-fit">
             <div className="space-y-4">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  placeholder="Search docs..."
-                  className="pl-10"
-                />
+                <Input placeholder="Search docs..." className="pl-10" />
               </div>
 
               <ScrollArea className="h-[calc(100vh-200px)]">
@@ -693,77 +728,13 @@ export default function Docs() {
             </div>
           </aside>
 
-          {/* Main Content */}
           <main className="space-y-8">
-            {(() => {
-              const content = docContent[selectedDoc];
-              
-              if (!content) {
-                return (
-                  <div className="text-center py-12">
-                    <h2 className="text-2xl font-semibold mb-2">Documentation Coming Soon</h2>
-                    <p className="text-muted-foreground">
-                      This section is currently under development.
-                    </p>
-                  </div>
-                );
-              }
-
-              return (
-                <>
-                  <div>
-                    <h1 className="text-4xl font-bold mb-4">{content.title}</h1>
-                    <p className="text-lg text-muted-foreground">
-                      {content.description}
-                    </p>
-                  </div>
-
-                  <div className="space-y-6">
-                    {content.sections.map((section, idx) => (
-                      <section key={idx}>
-                        <h2 className="text-2xl font-semibold mb-3">{section.title}</h2>
-                        <p className="text-muted-foreground mb-4">
-                          {section.content}
-                        </p>
-                        {section.code && (
-                          <CodeBlock
-                            code={section.code}
-                            language={section.language || 'python'}
-                            showLineNumbers={section.language !== 'bash'}
-                          />
-                        )}
-                      </section>
-                    ))}
-
-                    {selectedDoc === 'quickstart' && (
-                      <section>
-                        <h2 className="text-2xl font-semibold mb-3">Common Errors & Solutions</h2>
-                        <div className="space-y-4">
-                          <div className="p-4 border border-destructive/50 rounded-lg bg-destructive/10">
-                            <h3 className="font-medium text-destructive mb-2">❌ Authentication Failed</h3>
-                            <p className="text-sm text-muted-foreground mb-2">
-                              Make sure your cloud provider credentials are configured correctly.
-                            </p>
-                            <CodeBlock
-                              code="export AWS_ACCESS_KEY_ID=your_key\nexport AWS_SECRET_ACCESS_KEY=your_secret"
-                              language="bash"
-                              showLineNumbers={false}
-                            />
-                          </div>
-                          
-                          <div className="p-4 border border-green-500/50 rounded-lg bg-green-500/10">
-                            <h3 className="font-medium text-green-600 dark:text-green-400 mb-2">✅ Resource Already Exists</h3>
-                            <p className="text-sm text-muted-foreground">
-                              Use the <code className="px-1.5 py-0.5 rounded bg-muted font-mono text-xs">--update</code> flag to update existing resources instead of creating new ones.
-                            </p>
-                          </div>
-                        </div>
-                      </section>
-                    )}
-                  </div>
-                </>
-              );
-            })()}
+            <div className="text-center py-12">
+              <h2 className="text-2xl font-semibold mb-2">Documentation Coming Soon</h2>
+              <p className="text-muted-foreground">
+                This section is currently under development. Selected: {selectedDoc}
+              </p>
+            </div>
           </main>
         </div>
       </div>
