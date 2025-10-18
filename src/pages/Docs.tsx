@@ -1,27 +1,21 @@
 import { useState, useEffect } from 'react';
-import { Search, ChevronRight, ChevronDown } from 'lucide-react';
-import * as docsApi from '@/api/docs';
+import { Search, ChevronRight, ChevronDown, AlertCircle } from 'lucide-react';
 import * as Icons from 'lucide-react';
+import { useDispatch, useSelector } from 'react-redux';
+import { AppDispatch, RootState } from '@/store/store';
+import { fetchDocsSidebar, fetchFunctionDetails } from '@/thunks/docsThunks';
+import { CodeBlock } from '@/components/CodeBlock';
+import { Badge } from '@/components/ui/badge';
 
 export default function Docs() {
-  const [tools, setTools] = useState<docsApi.DocTool[]>([]);
+  const dispatch = useDispatch<AppDispatch>();
+  const { tools, selectedFunctionDetails, loading, error } = useSelector((state: RootState) => state.docs);
   const [expandedTools, setExpandedTools] = useState<string[]>([]);
   const [selectedFunction, setSelectedFunction] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const loadDocs = async () => {
-      try {
-        const data = await docsApi.fetchDocsSidebar();
-        setTools(data);
-      } catch (error) {
-        console.error('Failed to load docs:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    loadDocs();
-  }, []);
+    dispatch(fetchDocsSidebar());
+  }, [dispatch]);
 
   const toggleTool = (toolId: string) => {
     setExpandedTools(prev =>
@@ -31,6 +25,7 @@ export default function Docs() {
 
   const handleFunctionClick = (toolId: string, functionId: string) => {
     setSelectedFunction(`${toolId}::${functionId}`);
+    dispatch(fetchFunctionDetails(toolId, functionId));
   };
 
   const getIcon = (iconName: string) => {
@@ -103,17 +98,83 @@ export default function Docs() {
           </aside>
 
           <main className="space-y-8">
-            <div className="text-center py-12">
-              <h2 className="text-2xl font-semibold mb-2 text-foreground">Documentation Coming Soon</h2>
-              <p className="text-muted-foreground">
-                This section is currently under development. 
-                {selectedFunction && (
-                  <span className="block mt-2">
-                    Selected: <span className="font-mono text-primary">{selectedFunction}</span>
-                  </span>
-                )}
-              </p>
-            </div>
+            {!selectedFunctionDetails ? (
+              <div className="text-center py-12">
+                <h2 className="text-2xl font-semibold mb-2 text-foreground">Select a Function</h2>
+                <p className="text-muted-foreground">
+                  Choose a function from the sidebar to view detailed documentation.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-6">
+                <div>
+                  <h1 className="text-3xl font-bold mb-2 text-foreground">{selectedFunctionDetails.name}</h1>
+                  <p className="text-lg text-muted-foreground">{selectedFunctionDetails.description}</p>
+                </div>
+
+                <div className="space-y-4">
+                  <div>
+                    <h2 className="text-xl font-semibold mb-2 text-foreground">Overview</h2>
+                    <p className="text-foreground">{selectedFunctionDetails.longDescription}</p>
+                  </div>
+
+                  {selectedFunctionDetails.parameters.length > 0 && (
+                    <div>
+                      <h2 className="text-xl font-semibold mb-3 text-foreground">Parameters</h2>
+                      <div className="space-y-3">
+                        {selectedFunctionDetails.parameters.map((param) => (
+                          <div key={param.name} className="border border-border rounded-lg p-4 bg-card">
+                            <div className="flex items-center gap-2 mb-2">
+                              <code className="text-sm font-mono text-primary">{param.name}</code>
+                              <Badge variant={param.required ? 'destructive' : 'secondary'}>
+                                {param.required ? 'Required' : 'Optional'}
+                              </Badge>
+                              <span className="text-xs text-muted-foreground">{param.type}</span>
+                            </div>
+                            <p className="text-sm text-muted-foreground mb-1">{param.description}</p>
+                            {param.default && (
+                              <p className="text-xs text-muted-foreground">
+                                Default: <code className="text-primary">{param.default}</code>
+                              </p>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {selectedFunctionDetails.commonErrors.length > 0 && (
+                    <div>
+                      <h2 className="text-xl font-semibold mb-3 text-foreground">Common Errors</h2>
+                      <div className="space-y-3">
+                        {selectedFunctionDetails.commonErrors.map((error, index) => (
+                          <div key={index} className="border border-border rounded-lg p-4 bg-card">
+                            <div className="flex items-start gap-2 mb-2">
+                              <AlertCircle className="h-5 w-5 text-destructive mt-0.5" />
+                              <div className="flex-1">
+                                <h3 className="font-semibold text-foreground mb-1">{error.code}</h3>
+                                <p className="text-sm text-muted-foreground mb-2">{error.description}</p>
+                                <div className="bg-muted p-3 rounded-md">
+                                  <p className="text-sm font-medium text-foreground mb-1">Solution:</p>
+                                  <p className="text-sm text-muted-foreground">{error.solution}</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {selectedFunctionDetails.example && (
+                    <div>
+                      <h2 className="text-xl font-semibold mb-3 text-foreground">Example</h2>
+                      <CodeBlock code={selectedFunctionDetails.example} language="typescript" />
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
           </main>
         </div>
       </div>
