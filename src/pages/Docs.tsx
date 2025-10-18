@@ -9,7 +9,8 @@ import { Badge } from '@/components/ui/badge';
 
 export default function Docs() {
   const dispatch = useDispatch<AppDispatch>();
-  const { tools, selectedFunctionDetails, loading, error } = useSelector((state: RootState) => state.docs);
+  const docsState = useSelector((state: RootState) => state.docs);
+  const { tools = [], selectedFunctionDetails = null, loading = false, error = null } = docsState || {};
   const [expandedTools, setExpandedTools] = useState<string[]>([]);
   const [selectedFunction, setSelectedFunction] = useState<string | null>(null);
 
